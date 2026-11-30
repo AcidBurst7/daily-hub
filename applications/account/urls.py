@@ -7,6 +7,7 @@ from applications.tasks.views import index as tasks_index
 from . import forms
 
 
+
 app_name = "account"
 
 urlpatterns = [
