@@ -2,3 +2,5 @@
 *.css linguist-vendored
 *.html linguist-generated
 static/* linguist-vendored
+static/** linguist-vendored
+templates/** linguist-generated
