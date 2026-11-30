@@ -71,7 +71,8 @@ urlpatterns = [
     ),
     path('register/', views.register, name="register"),
     path('profile/', views.profile_edit, name="profile_edit"),
-    path("", tasks_index, name="tasks"),
+    # path("", tasks_index, name="tasks"),
+    path("", views.dashboard, name="dashboard"),
 ]
 
 
