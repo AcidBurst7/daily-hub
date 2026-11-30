@@ -1,7 +1,9 @@
 from django.urls import reverse_lazy
 from django.contrib.auth import views as auth_views
 from django.urls import path
+
 from . import views
+from applications.tasks.views import index as tasks_index
 from . import forms
 
 
@@ -69,7 +71,7 @@ urlpatterns = [
     ),
     path('register/', views.register, name="register"),
     path('profile/', views.profile_edit, name="profile_edit"),
-    path("", views.dashboard, name="dashboard"),
+    path("", tasks_index, name="tasks"),
 ]
 
 

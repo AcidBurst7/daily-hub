@@ -1,7 +1,7 @@
 from django.core.mail import send_mail
 from django.utils import timezone
 from celery import shared_task
-
+from django.conf import settings
 from .models import Task
 
 @shared_task
@@ -12,9 +12,7 @@ def task_created(task_id: int):
     """
     if task_id > 0:
         task = Task.objects.get(id=task_id)
-        subject = f"📌У Вас новая задача."
-        subject += f"Заголовок: {task.title}"
-
+        subject = f"📌У Вас новая задача: {task.title}"
         message = f"""
             📜Описание задачи: {task.description}\n
             ⏰Дата и время создания: {task.created_at}\n
@@ -28,7 +26,8 @@ def task_created(task_id: int):
 
         mail_sent = send_mail(
             subject=subject, 
-            message=message, 
+            message=message,
+            from_email=settings.DEFAULT_FROM_EMAIL,
             recipient_list=[task.column.board.user.email]
         )
         return {

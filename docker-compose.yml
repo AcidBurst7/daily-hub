@@ -42,6 +42,8 @@ services:
       - rabbitmq
     env_file:
       - .env
+    volumes:
+      - .:/app
 
   celery-beat:
     build: .
@@ -76,6 +78,7 @@ services:
       - "15672:15672"
     volumes:
       - rabbitmq_data:/var/lib/rabbitmq
+      - ./rabbitmq/rabbitmq.conf:/etc/rabbitmq/rabbitmq.conf
 
 volumes:
   rabbitmq_data:

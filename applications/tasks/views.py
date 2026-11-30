@@ -239,7 +239,10 @@ def create_task(request, column_id: int):
     form = TaskEditForm(board=column.board)
     form_checklist = ChecklistEditForm()
     form_checklistitem = ChecklistItemEditForm()
-    return render(request, 'tasks/partials/forms/edit_task.html', {
+    return render(
+        request, 
+        'tasks/partials/forms/edit_task.html', 
+        {
             'form': form,
             'board_id': column.board.id,
             'form_checklist': form_checklist,
