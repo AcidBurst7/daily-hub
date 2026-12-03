@@ -1,60 +1,99 @@
-<div class="modal fade show d-block" tabindex="-1" style="background: rgba(0,0,0,0.5);">
+<style>
+    .color-swatch {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        cursor: pointer;
+        border: 2px solid transparent;
+        transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .color-swatch:hover {
+        transform: scale(1.06);
+    }
+
+    .btn-check:checked + .color-swatch {
+        border-color: rgba(13, 110, 253, 0.35);
+        box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.35);
+        transform: scale(1.08);
+    }
+</style>
+
+<div class="modal fade show d-block" tabindex="-1" role="dialog" aria-modal="true" style="background: rgba(0, 0, 0, 0.5);">
     <div class="modal-dialog modal-lg modal-dialog-centered">
         <div class="modal-content">
-            <form hx-post="{% if is_new %}{% url 'tasks:create_task' column_id=column.id %}{% else %}{% url 'tasks:edit_task' task_id=task.id %}{% endif %}" 
-                hx-target="#modal-edit-task-container" 
-                hx-swap="innerHTML">
+            <form
+                hx-post="{% if is_new %}{% url 'tasks:create_task' column_id=column.id %}{% else %}{% url 'tasks:edit_task' task_id=task.id %}{% endif %}"
+                hx-target="#modal-edit-task-container"
+                hx-swap="innerHTML"
+            >
                 {% csrf_token %}
 
                 <div class="modal-header">
-                    <h3 class="modal-title">
+                    <h5 class="modal-title">
                         {% if is_new %}
                             Создание задачи
                         {% else %}
                             Редактирование задачи
                         {% endif %}
-                    </h3>
+                    </h5>
+                    <button
+                        type="button"
+                        class="btn-close"
+                        aria-label="Закрыть"
+                        hx-get="{% url 'tasks:clear_modal' %}"
+                        hx-target="#modal-edit-task-container"
+                        hx-swap="innerHTML"
+                    ></button>
                 </div>
 
                 <div class="modal-body">
-                    <div class="row">
-                        <div class="col mb-3">
-                            <label class="form-label required">{{ form.title.label }}</label>
+                    <div class="row g-3 mb-3">
+                        <div class="col-12">
+                            <label class="form-label">{{ form.title.label }}</label>
                             {{ form.title }}
-                            {{ form.title.errors }}
+                            {% if form.title.errors %}
+                                <div class="text-danger small mt-1">{{ form.title.errors }}</div>
+                            {% endif %}
                         </div>
                     </div>
 
-                    <div class="row">
-                        <div class="{% if form.instance.pk %}mb-3{% endif %} col ">
+                    <div class="row g-3 mb-3">
+                        <div class="col-12 col-md-6">
                             <label class="form-label">{{ form.column.label }}</label>
                             {{ form.column }}
-                            {{ form.column.errors }}
+                            {% if form.column.errors %}
+                                <div class="text-danger small mt-1">{{ form.column.errors }}</div>
+                            {% endif %}
                         </div>
-                        
-                        <div class="mb-3 col{% if not form.instance.pk %}-12{% endif %}">
+
+                        <div class="col-12 col-md-6">
                             <label class="form-label">{{ form.deadline.label }}</label>
                             {{ form.deadline }}
-                            {{ form.deadline.errors }}
+                            {% if form.deadline.errors %}
+                                <div class="text-danger small mt-1">{{ form.deadline.errors }}</div>
+                            {% endif %}
                         </div>
                     </div>
 
-                    <div class="row">
-                        <div class="mb-3">
+                    <div class="row g-3 mb-3">
+                        <div class="col-12">
                             <label class="form-label">{{ form.description.label }}</label>
                             {{ form.description }}
-                            {{ form.description.errors }}
+                            {% if form.description.errors %}
+                                <div class="text-danger small mt-1">{{ form.description.errors }}</div>
+                            {% endif %}
                         </div>
-
-                        <hr>
                     </div>
 
-                    <div class="row">
-                        <div class="col mb-3">
+                    <hr class="my-4">
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-12">
                             <div id="task-checklist">
                                 {% if not is_new %}
                                     <div class="d-flex align-items-center justify-content-between mb-3">
-                                        <h4 class="mb-0">Чеклист</h4>
+                                        <h6 class="mb-0 fw-semibold">Чеклист</h6>
                                         <button
                                             type="button"
                                             class="btn btn-sm btn-outline-primary"
@@ -72,13 +111,13 @@
                                         {% for checklist in checklists %}
                                             {% include "tasks/partials/checklist.html" %}
                                         {% empty %}
-                                            <div class="text-muted small">
+                                            <div class="text-secondary small">
                                                 Чеклист пока не создан
                                             </div>
                                         {% endfor %}
                                     </div>
                                 {% else %}
-                                    <div class="text-muted small">
+                                    <div class="text-secondary small">
                                         Сначала сохраните задачу, чтобы добавить чеклист.
                                     </div>
                                 {% endif %}
@@ -86,81 +125,136 @@
                         </div>
                     </div>
 
-
-                    <div class="row">
-                        <div class="mb-3 col">
+                    <div class="row g-3">
+                        <div class="col-12">
                             <label class="form-label">Цвет карточки</label>
                             <div class="d-flex flex-wrap gap-2">
-                                <label class="form-colorinput form-colorinput-light">
-                                    <input type="radio" name="color" value="#ffffff"
-                                        class="form-colorinput-input" 
-                                        {% if form.color.value|lower == '#ffffff' %}checked{% else %}notchecked{% endif %}>
-                                    <span class="form-colorinput-color bg-white border"></span>
-                                </label>
+                                <input
+                                    type="radio"
+                                    class="btn-check"
+                                    name="color"
+                                    id="color-white"
+                                    value="#ffffff"
+                                    autocomplete="off"
+                                    {% if form.color.value|lower == '#ffffff' %}checked{% endif %}
+                                >
+                                <label
+                                    class="color-swatch bg-white border"
+                                    for="color-white"
+                                    title="Белый"
+                                ></label>
 
-                                <label class="form-colorinput">
-                                    <input type="radio" name="color" value="#0d6efd"
-                                        class="form-colorinput-input" 
-                                        {% if form.color.value|lower == "#0d6efd" %}checked{% endif %}>
-                                        <span class="form-colorinput-color bg-blue"></span>
-                                </label>
+                                <input
+                                    type="radio"
+                                    class="btn-check"
+                                    name="color"
+                                    id="color-blue"
+                                    value="#0d6efd"
+                                    autocomplete="off"
+                                    {% if form.color.value|lower == '#0d6efd' %}checked{% endif %}
+                                >
+                                <label
+                                    class="color-swatch"
+                                    for="color-blue"
+                                    title="Синий"
+                                    style="background-color: #0d6efd;"
+                                ></label>
 
-                                <label class="form-colorinput">
-                                    <input type="radio" name="color" value="#198754"
-                                        class="form-colorinput-input" 
-                                        {% if form.color.value|lower == "#198754" %}checked{% endif %}>
-                                    <span class="form-colorinput-color bg-green"></span>
-                                </label>
+                                <input
+                                    type="radio"
+                                    class="btn-check"
+                                    name="color"
+                                    id="color-green"
+                                    value="#198754"
+                                    autocomplete="off"
+                                    {% if form.color.value|lower == '#198754' %}checked{% endif %}
+                                >
+                                <label
+                                    class="color-swatch"
+                                    for="color-green"
+                                    title="Зелёный"
+                                    style="background-color: #198754;"
+                                ></label>
 
-                                <label class="form-colorinput">
-                                    <input type="radio" name="color" value="#ffc107"
-                                        class="form-colorinput-input" 
-                                        {% if form.color.value|lower == "#ffc107" %}checked{% endif %}>
-                                    <span class="form-colorinput-color bg-yellow"></span>
-                                </label>
+                                <input
+                                    type="radio"
+                                    class="btn-check"
+                                    name="color"
+                                    id="color-yellow"
+                                    value="#ffc107"
+                                    autocomplete="off"
+                                    {% if form.color.value|lower == '#ffc107' %}checked{% endif %}
+                                >
+                                <label
+                                    class="color-swatch"
+                                    for="color-yellow"
+                                    title="Жёлтый"
+                                    style="background-color: #ffc107;"
+                                ></label>
 
-                                <label class="form-colorinput">
-                                    <input type="radio" name="color" value="#dc3545"
-                                        class="form-colorinput-input" 
-                                        {% if form.color.value|lower == "#dc3545" %}checked{% endif %}>
-                                    <span class="form-colorinput-color bg-red"></span>
-                                </label>
+                                <input
+                                    type="radio"
+                                    class="btn-check"
+                                    name="color"
+                                    id="color-red"
+                                    value="#dc3545"
+                                    autocomplete="off"
+                                    {% if form.color.value|lower == '#dc3545' %}checked{% endif %}
+                                >
+                                <label
+                                    class="color-swatch"
+                                    for="color-red"
+                                    title="Красный"
+                                    style="background-color: #dc3545;"
+                                ></label>
 
-                                <label class="form-colorinput">
-                                    <input type="radio" name="color" value="#6f42c1"
-                                        class="form-colorinput-input" 
-                                        {% if form.color.value|lower == "#6f42c1" %}checked{% endif %}>
-                                    <span class="form-colorinput-color bg-purple"></span>
-                                </label>
+                                <input
+                                    type="radio"
+                                    class="btn-check"
+                                    name="color"
+                                    id="color-purple"
+                                    value="#6f42c1"
+                                    autocomplete="off"
+                                    {% if form.color.value|lower == '#6f42c1' %}checked{% endif %}
+                                >
+                                <label
+                                    class="color-swatch"
+                                    for="color-purple"
+                                    title="Фиолетовый"
+                                    style="background-color: #6f42c1;"
+                                ></label>
 
-                                <label class="form-colorinput">
-                                    <input type="radio" name="color" value="#fd7e14"
-                                        class="form-colorinput-input" 
-                                        {% if form.color.value|lower == "#fd7e14" %}checked{% endif %}>
-                                    <span class="form-colorinput-color bg-orange"></span>
-                                </label>
-
+                                <input
+                                    type="radio"
+                                    class="btn-check"
+                                    name="color"
+                                    id="color-orange"
+                                    value="#fd7e14"
+                                    autocomplete="off"
+                                    {% if form.color.value|lower == '#fd7e14' %}checked{% endif %}
+                                >
+                                <label
+                                    class="color-swatch"
+                                    for="color-orange"
+                                    title="Оранжевый"
+                                    style="background-color: #fd7e14;"
+                                ></label>
                             </div>
                         </div>
                     </div>
-                    
-                    
-                    {% comment %} <div class="form-check mb-4">
-                        {{ form.is_archived }}
-                        <label class="form-check-label">
-                            Архивировать задачу
-                        </label>
-                    </div> {% endcomment %}
                 </div>
 
                 <div class="modal-footer">
-                    <button type="button" class="btn me-auto"
+                    <button
+                        type="button"
+                        class="btn btn-secondary me-auto"
                         hx-get="{% url 'tasks:clear_modal' %}"
                         hx-target="#modal-edit-task-container"
-                        hx-swap="innerHTML">
+                        hx-swap="innerHTML"
+                    >
                         Выход
                     </button>
-                    <button type="submit" class="btn btn-primary ms-4">
+                    <button type="submit" class="btn btn-primary">
                         Сохранить изменения
                     </button>
                 </div>

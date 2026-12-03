@@ -1,31 +1,35 @@
-<form 
-    id="checklist-item-{{ item.id }}"
+<form
+    id="checklist-item-form-{{ item.id }}"
     class="d-flex align-items-center gap-2 py-2 border-bottom"
     hx-post="{% url 'tasks:toggle_checklist_item' item_id=item.id %}"
-    hx-trigger="change"
     hx-target="#checklist-{{ checklist.id }}"
     hx-swap="outerHTML"
-    >
+>
     {% csrf_token %}
+
     <div
         id="checklist-item-{{ item.id }}"
-        class="d-flex align-items-center gap-2 py-2 border-bottom"
+        class="d-flex align-items-center gap-2 flex-grow-1"
     >
-        <div class="form-check flex-grow-1">
+        <div class="form-check flex-grow-1 mb-0">
             <input
                 class="form-check-input"
                 type="checkbox"
                 id="checklist-item-checkbox-{{ item.id }}"
+                hx-post="{% url 'tasks:toggle_checklist_item' item_id=item.id %}"
+                hx-trigger="change"
+                hx-include="closest form"
+                hx-target="#checklist-{{ checklist.id }}"
+                hx-swap="outerHTML"
                 {% if item.done %}checked{% endif %}
             >
 
             <label
-                class="form-check-label {% if item.done %}text-decoration-line-through text-muted{% endif %}"
+                class="form-check-label {% if item.done %}text-decoration-line-through text-secondary{% endif %}"
                 for="checklist-item-checkbox-{{ item.id }}"
             >
                 {{ item.title }}
             </label>
-
         </div>
 
         <button
@@ -35,9 +39,9 @@
             hx-target="#checklist-item-{{ item.id }}"
             hx-swap="outerHTML"
             hx-confirm="Удалить пункт?"
+            aria-label="Удалить пункт"
         >
-            ×
+            &times;
         </button>
-
     </div>
 </form>

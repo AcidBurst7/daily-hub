@@ -2,14 +2,14 @@
 {% load static %}
 {% block title %}DailyHub | Добро пожаловать{% endblock %}
 {% block content %}
-<div class="card card-md">
-    <div class="card-body">
-        <h2 class="h2 text-center mb-2">
+<div class="card shadow-sm">
+    <div class="card-body p-4 p-md-5">
+        <h2 class="h3 text-center mb-2">
             Регистрация прошла успешно
         </h2>
-        <p class="text-center mb-4">
-            Вы успешно зарегистрировались. <br>
-            Вы можете вернуться на страницу <a href="{% url 'account:login' %}">входа</a> и авторизоваться.
+        <p class="text-center text-secondary mb-0">
+            Вы успешно зарегистрировались.<br>
+            Вы можете вернуться на страницу <a href="{% url 'account:login' %}" class="text-decoration-none">входа</a> и авторизоваться.
         </p>
     </div>
 </div>

@@ -1,100 +1,132 @@
 {% extends "base.html" %}
+
 {% block title %}Профиль{% endblock %}
+
 {% block content %}
-<div class="container-xl">
-    <div class="page-header d-print-none" aria-label="Page header">
-        <div class="container-xl">
-            <div class="row g-2 align-items-center">
-                <div class="col">
-                    <h2 class="page-title">Настройки</h2>
-                </div>
+<div class="container-fluid py-4">
+
+    <!-- Заголовок -->
+    <div class="row mb-4">
+        <div class="col">
+            <h1 class="h3 mb-1">Настройки</h1>
+            <div class="text-secondary">
+                Управление личной информацией и профилем
             </div>
         </div>
     </div>
-    <div class="page-body">
-        <div class="container-xl">
-        <div class="card">
-            <div class="row g-0">
-                <div class="col-12 col-md-3 border-end">
-                    <div class="card-body">
-                    </div>
-                </div>
-                <div class="col-12 col-md-9 d-flex flex-column">
+
+    <!-- Форма профиля -->
+    <div class="row">
+        <div class="col-12 col-lg-8 col-xl-7">
+
+            <div class="card shadow-sm">
+
+                <div class="card-body p-4">
+
+                    <h2 class="h5 mb-4">
+                        Изменение информации о пользователе
+                    </h2>
+
                     <form method="post" enctype="multipart/form-data">
-                        <div class="card-body">
-                            <h3 class="card-title">
-                                Изменение информации о пользователе
-                            </h3>
-
-                            <label class="form-label mt-4 required" for="{{ user_form.username.id_for_label }}">
-                                Ниикнейм
-                            </label>
-                            <div class="row align-items-center">
-                                <div>
-                                    <div class="row g-2">
-                                        <div class="col-auto">
-                                            {{ user_form.username }}
-                                        </div>
-                                    </div>
-                                    <div class="invalid-feedback d-block">
-                                        {{ user_form.username.error }}
-                                    </div>
-                                </div>
-                            </div>
-
-                            <label class="form-label mt-4" for="{{ profile_form.photo.id_for_label }}">Фото профиля</label>
-                            <div class="row align-items-center mt-2 mb-2">
-                                <div class="col-auto">
-                                    {{ profile_form.photo }}
-                                </div>
-
-                                {% if profile_form.photo.help_text %}
-                                    <p class="help">
-                                        {{ profile_form.photo.help_text|safe }}
-                                    </p>
-                                {% endif %}
-
-                                <div class="invalid-feedback d-block">
-                                    {{ profile_form.photo.error }}
-                                </div>
-                            </div>
-
-                            <label class="form-label mt-4 required" for="{{ user_form.email.id_for_label }}">
-                                Электронная почта
-                            </label>
-                            <small class="form-hint mt-2">Эта информация нужна исключительно для восстановления доступа к системе.</small>
-                            <div class="row g-2 mt-2">
-                                <div class="col-auto">
-                                    {{ user_form.email }}
-
-                                    <div class="invalid-feedback d-block">
-                                        {{ user_form.email.error }}
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
 
                         {% csrf_token %}
-                        <div class="card-footer bg-transparent mt-auto">
-                            <div class="btn-list justify-content-end">
-                                <a href="{% url 'account:logout' %}" class="btn btn-1">
-                                    Выход 
-                                </a>
-                                {% comment %} <a href="#" class=""> Сохранить </a> {% endcomment %}
-                                <button type="submit" class="btn btn-primary btn-2">
-                                    Сохранить
-                                </button>
-                            </div>
+
+                        <!-- Никнейм -->
+                        <div class="mb-4">
+
+                            <label
+                                class="form-label"
+                                for="{{ user_form.username.id_for_label }}">
+                                Никнейм
+                                <span class="text-danger">*</span>
+                            </label>
+
+                            {{ user_form.username }}
+
+                            {% for error in user_form.username.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {{ error }}
+                                </div>
+                            {% endfor %}
+
                         </div>
 
-                        {% comment %} <div class="card-body">
-                            <h3 class="card-title">Пароль</h3>
-                        </div> {% endcomment %}
+                        <!-- Фото -->
+                        <div class="mb-4">
+
+                            <label
+                                class="form-label"
+                                for="{{ profile_form.photo.id_for_label }}">
+                                Фото профиля
+                            </label>
+
+                            <div>
+                                {{ profile_form.photo }}
+                            </div>
+
+                            {% if profile_form.photo.help_text %}
+                                <div class="form-text">
+                                    {{ profile_form.photo.help_text|safe }}
+                                </div>
+                            {% endif %}
+
+                            {% for error in profile_form.photo.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {{ error }}
+                                </div>
+                            {% endfor %}
+
+                        </div>
+
+                        <!-- Email -->
+                        <div class="mb-4">
+
+                            <label
+                                class="form-label"
+                                for="{{ user_form.email.id_for_label }}">
+                                Электронная почта
+                                <span class="text-danger">*</span>
+                            </label>
+
+                            {{ user_form.email }}
+
+                            <div class="form-text">
+                                Эта информация нужна исключительно
+                                для восстановления доступа к системе.
+                            </div>
+
+                            {% for error in user_form.email.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {{ error }}
+                                </div>
+                            {% endfor %}
+
+                        </div>
+
+                        <!-- Кнопки -->
+                        <div class="d-flex flex-column flex-sm-row
+                                    justify-content-between gap-2
+                                    pt-3 border-top">
+
+                            <a href="{% url 'account:logout' %}"
+                               class="btn btn-outline-secondary">
+                                Выйти из аккаунта
+                            </a>
+
+                            <button type="submit"
+                                    class="btn btn-primary">
+                                Сохранить изменения
+                            </button>
+
+                        </div>
+
                     </form>
+
                 </div>
             </div>
-        </div>
+
         </div>
     </div>
+
 </div>
 {% endblock %}

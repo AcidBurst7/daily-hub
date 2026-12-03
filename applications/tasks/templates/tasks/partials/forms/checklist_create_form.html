@@ -1,4 +1,4 @@
-<div class="card bg-light border-0">
+<div class="card bg-body-tertiary border-0">
     <div class="card-body">
         <form
             hx-post="{% if is_edit %}{% url 'tasks:edit_checklist' checklist_id=checklist.id %}{% else %}{% url 'tasks:create_checklist' task_id=task.id %}{% endif %}"

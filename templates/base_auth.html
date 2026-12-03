@@ -1,23 +1,45 @@
 {% load static %}
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
-    <title>{% block title %}{% endblock %}</title>
-    <link href="{% static 'css/tabler.min.css' %}" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>{% block title %}DailyHub{% endblock %}</title>
+
+    <link href="{% static 'vendors/bootstrap/css/bootstrap.min.css' %}"
+          rel="stylesheet">
+
+    <link href="{% static 'css/base.css' %}" rel="stylesheet">
+
+    {% block extra_css %}{% endblock %}
 </head>
-<body>
-    <div class="page page-center">
-      <div class="container container-tight py-4">
-        <div class="text-center mb-4">
-          <a href="{% url "account:login" %}" aria-label="DailyHub" class="navbar-brand navbar-brand-autodark">
-            DailyHub
-          </a>
+
+<body class="auth-page">
+
+    <main class="container py-4">
+
+        <div class="auth-wrapper">
+
+            <!-- Логотип -->
+            <div class="text-center mb-4">
+                <a href="{% url 'account:login' %}"
+                   class="auth-brand text-decoration-none">
+                    DailyHub
+                </a>
+            </div>
+
+            <!-- Контент -->
+            {% block content %}
+            {% endblock %}
+
         </div>
-        {% block content %}
-        {% endblock %}
-      </div>
-    </div>
-    <script src="{% static 'js/tabler.min.js' %}"></script>
+
+    </main>
+
+    <script src="{% static 'vendors/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+
+    {% block extra_js %}{% endblock %}
+
 </body>
 </html>
-

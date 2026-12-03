@@ -1,8 +1,82 @@
-html,
+
+/* ========================================
+   Base
+======================================== */
+
 body {
-    max-width: 100%;
-    overflow-x: hidden;
+    min-height: 100vh;
+    background-color: #f8f9fa;
+    color: #212529;
 }
+
+#content {
+    width: 100%;
+}
+
+
+/* ========================================
+   Navbar
+======================================== */
+
+.navbar-brand {
+    font-size: 1.3rem;
+    letter-spacing: -0.5px;
+}
+
+.navbar .nav-link {
+    color: #495057;
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+.navbar .nav-link.active {
+    color: var(--bs-primary);
+}
+
+.dropdown-menu {
+    min-width: 190px;
+}
+
+
+/* ========================================
+   User avatar
+======================================== */
+
+.avatar-placeholder {
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: var(--bs-primary);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+
+/* ========================================
+   HTMX
+======================================== */
+
+.htmx-indicator {
+    display: none;
+}
+
+.htmx-request .htmx-indicator {
+    display: inline-block;
+}
+
+.htmx-request.htmx-indicator {
+    display: inline-block;
+}
+
+
+/* ========================================
+   Login
+======================================== */
 
 .login-card {
     width: 100%;
@@ -15,6 +89,10 @@ body {
     box-sizing: border-box;
 }
 
+.login-card form {
+    width: 100%;
+}
+
 .login-card input,
 .login-card select,
 .login-card textarea {
@@ -24,23 +102,22 @@ body {
 }
 
 
+/* ========================================
+   Boards
+======================================== */
 
 .board-tab-wrapper {
     position: relative;
 }
 
-
 .board-actions {
     display: flex;
     align-items: center;
     gap: 2px;
-
     opacity: 0;
     visibility: hidden;
-
     transition: opacity .2s ease;
 }
-
 
 .board-tab-wrapper:hover .board-actions {
     opacity: 1;
@@ -51,18 +128,21 @@ body {
 .delete-board-btn {
     display: flex;
     align-items: center;
-
     border: none;
     background: none;
     padding: 0;
-
     cursor: pointer;
 }
 
 .board-action-icon:hover svg,
 .delete-board-btn:hover svg {
-    stroke: #206bc4;
+    stroke: var(--bs-primary);
 }
+
+
+/* ========================================
+   Columns
+======================================== */
 
 .empty-column {
     min-height: 120px;
@@ -120,91 +200,121 @@ body {
 }
 
 .board-edit-btn:hover {
-    color: var(--tblr-primary);
+    color: var(--bs-primary);
 }
 
 
-
-
+/* ========================================
+   ApexCharts
+======================================== */
 
 .apexcharts-flip-y {
-  transform: scaleY(-1) translateY(-100%);
-  transform-origin: top;
-  transform-box: fill-box;
+    transform: scaleY(-1) translateY(-100%);
+    transform-origin: top;
+    transform-box: fill-box;
 }
+
 .apexcharts-flip-x {
-  transform: scaleX(-1);
-  transform-origin: center;
-  transform-box: fill-box;
+    transform: scaleX(-1);
+    transform-origin: center;
+    transform-box: fill-box;
 }
+
 .apexcharts-legend {
-  display: flex;
-  overflow: auto;
-  padding: 0 10px;
+    display: flex;
+    overflow: auto;
+    padding: 0 10px;
 }
+
 .apexcharts-legend.apexcharts-legend-group-horizontal {
-  flex-direction: column;
+    flex-direction: column;
 }
+
 .apexcharts-legend-group {
-  display: flex;
+    display: flex;
 }
+
 .apexcharts-legend-group-vertical {
-  flex-direction: column-reverse;
+    flex-direction: column-reverse;
 }
-.apexcharts-legend.apx-legend-position-bottom, .apexcharts-legend.apx-legend-position-top {
-  flex-wrap: wrap
+
+.apexcharts-legend.apx-legend-position-bottom,
+.apexcharts-legend.apx-legend-position-top {
+    flex-wrap: wrap;
 }
-.apexcharts-legend.apx-legend-position-right, .apexcharts-legend.apx-legend-position-left {
-  flex-direction: column;
-  bottom: 0;
+
+.apexcharts-legend.apx-legend-position-right,
+.apexcharts-legend.apx-legend-position-left {
+    flex-direction: column;
+    bottom: 0;
 }
-.apexcharts-legend.apx-legend-position-bottom.apexcharts-align-left, .apexcharts-legend.apx-legend-position-top.apexcharts-align-left, .apexcharts-legend.apx-legend-position-right, .apexcharts-legend.apx-legend-position-left {
-  justify-content: flex-start;
-  align-items: flex-start;
+
+.apexcharts-legend.apx-legend-position-bottom.apexcharts-align-left,
+.apexcharts-legend.apx-legend-position-top.apexcharts-align-left,
+.apexcharts-legend.apx-legend-position-right,
+.apexcharts-legend.apx-legend-position-left {
+    justify-content: flex-start;
+    align-items: flex-start;
 }
-.apexcharts-legend.apx-legend-position-bottom.apexcharts-align-center, .apexcharts-legend.apx-legend-position-top.apexcharts-align-center {
-  justify-content: center;
-  align-items: center;
+
+.apexcharts-legend.apx-legend-position-bottom.apexcharts-align-center,
+.apexcharts-legend.apx-legend-position-top.apexcharts-align-center {
+    justify-content: center;
+    align-items: center;
 }
-.apexcharts-legend.apx-legend-position-bottom.apexcharts-align-right, .apexcharts-legend.apx-legend-position-top.apexcharts-align-right {
-  justify-content: flex-end;
-  align-items: flex-end;
+
+.apexcharts-legend.apx-legend-position-bottom.apexcharts-align-right,
+.apexcharts-legend.apx-legend-position-top.apexcharts-align-right {
+    justify-content: flex-end;
+    align-items: flex-end;
 }
+
 .apexcharts-legend-series {
-  cursor: pointer;
-  line-height: normal;
-  display: flex;
-  align-items: center;
+    cursor: pointer;
+    line-height: normal;
+    display: flex;
+    align-items: center;
 }
+
 .apexcharts-legend-text {
-  position: relative;
-  font-size: 14px;
+    position: relative;
+    font-size: 14px;
 }
-.apexcharts-legend-text *, .apexcharts-legend-marker * {
-  pointer-events: none;
+
+.apexcharts-legend-text *,
+.apexcharts-legend-marker * {
+    pointer-events: none;
 }
+
 .apexcharts-legend-marker {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  margin-right: 1px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    margin-right: 1px;
 }
 
 .apexcharts-legend-series.apexcharts-no-click {
-  cursor: auto;
+    cursor: auto;
 }
-.apexcharts-legend .apexcharts-hidden-zero-series, .apexcharts-legend .apexcharts-hidden-null-series {
-  display: none !important;
+
+.apexcharts-legend .apexcharts-hidden-zero-series,
+.apexcharts-legend .apexcharts-hidden-null-series {
+    display: none !important;
 }
+
 .apexcharts-inactive-legend {
-  opacity: 0.45;
+    opacity: 0.45;
 }
 
 
+/* ========================================
+   Responsive
+======================================== */
 
 @media (max-width: 576px) {
+
     .card-md {
         width: 100%;
         margin: 0;
@@ -227,32 +337,7 @@ body {
     .card-md .form-footer {
         margin-top: 1rem;
     }
-}
 
-
-.login-card {
-    width: 100%;
-    max-width: 500px;
-    margin: 0 auto;
-}
-
-.login-card .card-body {
-    box-sizing: border-box;
-}
-
-.login-card form {
-    width: 100%;
-}
-
-.login-card input,
-.login-card select,
-.login-card textarea {
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
-}
-
-@media (max-width: 576px) {
     .login-card {
         width: calc(100% - 24px);
         max-width: none;
@@ -269,3 +354,113 @@ body {
     }
 }
 
+
+css
+/* Dashboard statistics */
+
+.stat-card {
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .08) !important;
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+}
+
+/* Stat card accents */
+
+.stat-warning {
+    border-left: 3px solid #ffc107;
+}
+
+.stat-success {
+    border-left: 3px solid #198754;
+}
+
+.stat-primary {
+    border-left: 3px solid #0d6efd;
+}
+
+/* Profile page */
+
+.profile-form {
+    max-width: 700px;
+}
+
+.form-label {
+    font-weight: 500;
+}
+
+.form-control,
+.form-select {
+    border-radius: 8px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    box-shadow: 0 0 0 .2rem rgba(13, 110, 253, .15);
+}
+
+input[type="file"].form-control {
+    padding: .5rem;
+}
+
+
+
+css
+/* Authentication layout */
+
+.auth-page {
+    min-height: 100vh;
+    background-color: #f8f9fa;
+    display: flex;
+    align-items: center;
+}
+
+.auth-wrapper {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.auth-brand {
+    display: inline-block;
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: -1px;
+    color: #0d6efd;
+}
+
+.auth-brand:hover {
+    color: #0a58ca;
+}
+
+.auth-wrapper .card {
+    border: 0;
+    border-radius: 12px;
+    box-shadow: 0 .25rem 1rem rgba(0, 0, 0, .06);
+}
+
+.auth-wrapper .card-body {
+    padding: 2rem;
+}
+
+@media (max-width: 576px) {
+    .auth-wrapper .card-body {
+        padding: 1.25rem;
+    }
+
+    .auth-brand {
+        font-size: 1.6rem;
+    }
+}

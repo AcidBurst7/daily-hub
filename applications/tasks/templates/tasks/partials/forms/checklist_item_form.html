@@ -3,16 +3,17 @@
     hx-post="{% url 'tasks:create_checklist_item' checklist_id=checklist.id %}"
     hx-target="#checklist-items-{{ checklist.id }}"
     hx-swap="beforeend"
+    hx-on::after-request="if(event.detail.successful) { this.reset(); this.querySelector('input[name=title]').focus(); }"
 >
     {% csrf_token %}
 
-    <div class="input-group">
-
+    <div class="input-group input-group-sm">
         <input
             type="text"
             name="title"
             class="form-control"
             placeholder="Новый пункт..."
+            required
             autofocus
         >
 
@@ -26,13 +27,12 @@
         <button
             type="button"
             class="btn btn-outline-secondary"
+            aria-label="Закрыть"
             hx-get="{% url 'tasks:clear_checklist_item_form' %}"
             hx-target="#checklist-new-item-{{ checklist.id }}"
             hx-swap="innerHTML"
         >
-            ×
+            &times;
         </button>
-
     </div>
-
 </form>

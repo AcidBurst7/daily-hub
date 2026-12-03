@@ -1,11 +1,11 @@
 <div
-    class="checklist border rounded p-3 mb-3"
+    class="checklist border rounded p-3 mb-3 bg-body"
     id="checklist-{{ checklist.id }}"
 >
-    <div class="d-flex align-items-center justify-content-between mb-3">
+    <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
         {% include "tasks/partials/checklist_title.html" %}
 
-        <div class="d-flex gap-1">
+        <div class="d-flex gap-1 flex-shrink-0">
             <button
                 type="button"
                 class="btn btn-sm btn-outline-secondary"
@@ -46,5 +46,4 @@
     >
         + Добавить пункт
     </button>
-
 </div>
