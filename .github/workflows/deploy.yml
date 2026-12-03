@@ -1,3 +1,4 @@
+
 name: Deploy Dailyhub
 
 on:
@@ -8,6 +9,7 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+
     steps:
       - name: Deploy to VPS
         uses: appleboy/ssh-action@v1.2.0
@@ -19,16 +21,59 @@ jobs:
           port: ${{ secrets.PORT }}
 
           script: |
+            set -e
+
             cd /home/dailyhub
 
+            echo "Updating repository..."
             git fetch origin
             git reset --hard origin/master
 
+            echo "Building application..."
             docker compose \
               -f docker-compose.yml \
               -f docker-compose.prod.yml \
-              up -d --build
+              build web celery celery-beat
 
-            docker restart dailyhub_nginx
+            echo "Starting database and dependencies..."
+            docker compose \
+              -f docker-compose.yml \
+              -f docker-compose.prod.yml \
+              up -d postgres redis rabbitmq
 
+            echo "Waiting for PostgreSQL..."
+            until docker compose \
+              -f docker-compose.yml \
+              -f docker-compose.prod.yml \
+              exec -T postgres pg_isready -U "$DB_USER" -d "$DB_NAME"; do
+                sleep 2
+            done
+
+            echo "Starting application..."
+            docker compose \
+              -f docker-compose.yml \
+              -f docker-compose.prod.yml \
+              up -d web celery celery-beat
+
+            echo "Running migrations..."
+            docker compose \
+              -f docker-compose.yml \
+              -f docker-compose.prod.yml \
+              exec -T web python manage.py migrate --noinput
+
+            echo "Collecting static files..."
+            docker compose \
+              -f docker-compose.yml \
+              -f docker-compose.prod.yml \
+              exec -T web python manage.py collectstatic --noinput
+
+            echo "Restarting nginx..."
+            docker compose \
+              -f docker-compose.yml \
+              -f docker-compose.prod.yml \
+              up -d nginx
+
+            echo "Cleaning unused images..."
             docker image prune -f
+
+            echo "Deployment completed!"
