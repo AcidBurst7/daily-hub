@@ -76,4 +76,5 @@ jobs:
             echo "Cleaning unused images..."
             docker image prune -f
 
+            docker restart dailyhub_nginx
             echo "Deployment completed!"
