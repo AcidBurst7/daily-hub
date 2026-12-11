@@ -4,9 +4,15 @@ services:
     image: dailyhub:latest
     build: .
     container_name: dailyhub_web
+    restart: unless-stopped
     command: gunicorn config.wsgi:application --bind 0.0.0.0:8000
+    env_file:
+      - .env
     expose:
       - "8000"
+    depends_on:
+      - postgres
+      - redis
 
   postgres:
     image: postgres:16
@@ -23,27 +29,38 @@ services:
   redis:
     image: redis:8-alpine
     container_name: dailyhub_redis
+    command:
+      - redis-server
+      - --protected-mode
+      - "yes"
+      - --requirepass
+      - ${REDIS_PASSWORD}
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
 
   celery:
-    build: .
-    command: celery -A config worker -l info
+    image: dailyhub:latest
     container_name: dailyhub_celery
-    depends_on:
-      - redis
-      - postgres
+    restart: unless-stopped
+    command: celery -A config worker -l info
     env_file:
       - .env
+    depends_on:
+      - postgres
+      - redis
 
   celery-beat:
     image: dailyhub:latest
     container_name: dailyhub_celery_beat
+    restart: unless-stopped
     command: celery -A config beat -l info
     env_file:
       - .env
     depends_on:
+      - postgres
       - redis
       - rabbitmq
-      - postgres
     
   nginx:
     image: nginx:latest
@@ -71,3 +88,4 @@ services:
 volumes:
   rabbitmq_data:
   postgres_data:
+  redis_data:
