@@ -183,6 +183,7 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 REDIS_HOST = env("REDIS_HOST")
 REDIS_PORT = env.int("REDIS_PORT")
 REDIS_DB = env.int("REDIS_DB", default=1)
+REDIS_PASSWORD = env("REDIS_PASSWORD")
 
 # CELERY_BROKER_URL = env(
 #     "CELERY_BROKER_URL",
