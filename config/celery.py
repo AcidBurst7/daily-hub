@@ -15,6 +15,7 @@ app.config_from_object(
     namespace="CELERY"
 )
 
+
 app.conf.update(
     control_queue_exclusive=True,
     event_queue_exclusive=True,
