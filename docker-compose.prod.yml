@@ -17,6 +17,7 @@ services:
   postgres:
     image: postgres:16
     container_name: dailyhub_postgres
+    restart: unless-stopped
     environment:
       POSTGRES_DB: ${DB_NAME}
       POSTGRES_USER: ${DB_USER}
@@ -49,6 +50,7 @@ services:
     depends_on:
       - postgres
       - redis
+      - rabbitmq
 
   celery-beat:
     image: dailyhub:latest
@@ -79,6 +81,7 @@ services:
   rabbitmq:
     image: rabbitmq:4-management
     container_name: dailyhub_rabbitmq
+    restart: unless-stopped
     environment:
       RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER}
       RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD}

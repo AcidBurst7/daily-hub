@@ -18,19 +18,15 @@
     <!-- Форма профиля -->
     <div class="row">
         <div class="col-12 col-lg-8 col-xl-7">
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="card shadow-sm">
+                    <div class="card-body p-4">
 
-            <div class="card shadow-sm">
-
-                <div class="card-body p-4">
-
-                    <h2 class="h5 mb-4">
-                        Изменение информации о пользователе
-                    </h2>
-
-                    <form method="post" enctype="multipart/form-data">
-
-                        {% csrf_token %}
-
+                        <h2 class="h5 mb-4">
+                            Изменение информации о пользователе
+                        </h2>
+                        
                         <!-- Никнейм -->
                         <div class="mb-4">
 
@@ -102,14 +98,43 @@
                             {% endfor %}
 
                         </div>
+                    </div>
 
-                        <!-- Кнопки -->
+                    <div class="card-body p-4 border-top">
+                        <h2 class="h5 mb-4">
+                            Управление оповещениями
+                        </h2>
+
+                        {% for n_type, field in notification_form.rows %}
+                            <div class="form-check form-switch mb-3">
+                                {{ field }}
+                                <label class="form-check-label" for="{{ field.id_for_label }}">
+                                    {{ n_type.name }}
+                                </label>
+                                {% if n_type.description %}
+                                    <div class="form-text">{{ n_type.description }}</div>
+                                {% endif %}
+                                {% for error in field.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {{ error }}
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        {% empty %}
+                            <div class="text-secondary">
+                                Пока нет доступных типов оповещений.
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                    <!-- Кнопки -->
+                    <div class="card-body p-4">
                         <div class="d-flex flex-column flex-sm-row
                                     justify-content-between gap-2
                                     pt-3 border-top">
 
                             <a href="{% url 'account:logout' %}"
-                               class="btn btn-outline-secondary">
+                                class="btn btn-outline-secondary">
                                 Выйти из аккаунта
                             </a>
 
@@ -117,14 +142,10 @@
                                     class="btn btn-primary">
                                 Сохранить изменения
                             </button>
-
                         </div>
-
-                    </form>
-
+                    </div>
                 </div>
-            </div>
-
+            </form>
         </div>
     </div>
 

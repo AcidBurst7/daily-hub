@@ -1,11 +1,18 @@
 import os
 from datetime import timedelta
-
+from django.contrib import messages
+from django.contrib.auth.decorators import login_required
+from django.db import transaction
 from django.utils import timezone
 from django.shortcuts import render, redirect
-from django.contrib.auth.decorators import login_required
 
-from .forms import UserRegistrationForm, UserEditForm, ProfileEditForm
+
+from .forms import (
+    UserRegistrationForm, 
+    UserEditForm, 
+    ProfileEditForm,
+    UserNotificationSettingsEditForm
+)
 from .models import Profile
 from applications.tasks.models import Board, Column, Task
 
@@ -90,32 +97,59 @@ def register(request):
     )
 
 @login_required
+@transaction.atomic
 def profile_edit(request):
+    profile, _ = Profile.objects.get_or_create(user=request.user)
+
     if request.method == 'POST':
         user_form = UserEditForm(
             instance=request.user,
             data=request.POST
         )
         profile_form = ProfileEditForm(
-            instance=request.user.profile,
+            instance=profile,
             data=request.POST,
             files=request.FILES
         )
-        old_profile = Profile.objects.filter(id=request.user.profile.id).first()
-        if old_profile.photo and os.path.exists(old_profile.photo.path):
-            os.remove(old_profile.photo.path)
+        notification_form = UserNotificationSettingsEditForm(
+            request.POST,
+            user=request.user,
+        )
 
-        if user_form.is_valid() and profile_form.is_valid():
+        old_photo_path = None
+
+        if "photo" in request.FILES and profile.photo:
+            old_photo_path = profile.photo.path
+
+        if (
+            user_form.is_valid() and 
+            profile_form.is_valid() and 
+            notification_form.is_valid()
+        ):
             user_form.save()
             profile_form.save()
-        user_form = UserEditForm(instance=request.user)
-        profile_form = ProfileEditForm(instance=request.user.profile)
+            notification_form.save()
+
+            if old_photo_path and os.path.exists(old_photo_path):
+                try:
+                    os.remove(old_photo_path)
+                except OSError:
+                    pass
+            messages.success(
+                request,
+                "Профиль и настройки оповещений сохранены."
+            )
+            return redirect("account:profile_edit")
     else:
         user_form = UserEditForm(instance=request.user)
-        profile_form = ProfileEditForm(instance=request.user.profile)
+        profile_form = ProfileEditForm(instance=profile)
+        notification_form = UserNotificationSettingsEditForm(
+            user=request.user
+        )
     return render(request, 'account/profile.html',
         {
             'user_form': user_form,
-            'profile_form': profile_form
+            'profile_form': profile_form,
+            'notification_form': notification_form
         }
     )

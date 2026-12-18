@@ -189,15 +189,22 @@ REDIS_PASSWORD = env("REDIS_PASSWORD")
 #     "CELERY_BROKER_URL",
 #     default="redis://redis:6379/0"
 # )
+CELERY_TIMEZONE = TIME_ZONE
+CELERY_ENABLE_UTC = False  # чтобы crontab(hour=8, minute=0) считался именно по CELERY_TIMEZONE
 CELERY_BROKER_URL = (
     f"amqp://{env('RABBITMQ_USER')}:"
     f"{env('RABBITMQ_PASSWORD')}"
     "@rabbitmq:5672//"
 )
-
 CELERY_RESULT_BACKEND = (
     f"redis://:{REDIS_PASSWORD}@{REDIS_HOST}:{REDIS_PORT}/2"
 )
+CELERY_BEAT_SCHEDULE = {
+    "dispatch-morning-task-digests": {
+        "task": "notifications.tasks.dispatch_morning_task_digests",
+        "schedule": crontab(hour=8, minute=0),
+    },
+}
 
 DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL")
 

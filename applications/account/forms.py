@@ -9,6 +9,7 @@ from django.contrib.auth.forms import (
 from django.contrib.auth.models import User
 from django.utils.safestring import mark_safe
 from .models import Profile
+from applications.notifications.models import NotificationType, UserNotificationSetting
 
 
 class UserEditForm(forms.ModelForm):
@@ -38,6 +39,71 @@ class ProfileEditForm(forms.ModelForm):
             field.widget.attrs.update({
                 'class': 'form-control'
             })
+
+class UserNotificationSettingsEditForm(forms.Form):
+    def __init__(self, *args, user, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.user = user
+
+        types = list(NotificationType.objects.filter(is_active=True).order_by("id"))
+        existing = dict(
+            UserNotificationSetting.objects.filter(
+                user=user,
+                notification_type__in=types,
+            ).values_list("notification_type_id", "email_enabled")
+        )
+
+        self.rows = []
+
+        for n_type in types:
+            field_name = f"notif_{n_type.pk}"
+            self.fields[field_name] = forms.BooleanField(
+                label=n_type.name,
+                help_text=n_type.description,
+                required=False,
+                initial=existing.get(n_type.pk, False),
+                widget=forms.CheckboxInput(
+                    attrs={
+                        "class": "form-check-input",
+                        "role": "switch"
+                    }
+                )
+            )
+            self.rows.append((n_type, self[field_name]))
+
+    def save(self):
+        types = NotificationType.objects.filter(is_active=True)
+        existing_map = {
+            s.notification_type_id: s
+            for s in UserNotificationSetting.objects.filter(
+                user=self.user,
+                notification_type__in=types,
+            )
+        }
+        to_create = []
+        to_update = []
+        for n_type in types:
+            enabled = self.cleaned_data[f"notif_{n_type.pk}"]
+            obj = existing_map.get(n_type.pk)
+            if obj is None:
+                to_create.append(
+                    UserNotificationSetting(
+                        user=self.user,
+                        notification_type=n_type,
+                        email_enabled=enabled,
+                    )
+                )
+            elif obj.email_enabled != enabled:
+                obj.email_enabled = enabled
+                to_update.append(obj)
+
+        if to_create:
+            UserNotificationSetting.objects.bulk_create(to_create)
+        if to_update:
+            UserNotificationSetting.objects.bulk_update(
+                to_update, ["email_enabled"]
+            )
+
 
 class UserRegistrationForm(UserCreationForm):
     email = forms.EmailField(

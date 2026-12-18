@@ -20,6 +20,10 @@ class NotificationType(models.Model):
     def __str__(self):
         return self.name
 
+    class Meta:
+        verbose_name = "Тип оповещения"
+        verbose_name_plural = "Типы оповещений"
+
 
 class UserNotificationSetting(models.Model):
     user = models.ForeignKey(
@@ -37,6 +41,9 @@ class UserNotificationSetting(models.Model):
     )
 
     class Meta:
+        verbose_name = "Тип оповещения пользователя"
+        verbose_name_plural = "Оповещения пользователей"
+
         constraints = [
             models.UniqueConstraint(
                 fields=["user", "notification_type"],

@@ -1,0 +1,8 @@
+Привет, {{ user.username }}!
+
+Вот твой утренний дайджест по задачам:
+
+{% if open_tasks %}Незакрытые задачи:
+{% for task in open_tasks %}- {{ task.title }}{% if task.deadline %} (до {{ task.deadline|date:"d.m.Y" }}){% endif %}
+{% endfor %}{% endif %}
+Хорошего дня!
