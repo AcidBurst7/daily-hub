@@ -185,10 +185,7 @@ REDIS_PORT = env.int("REDIS_PORT")
 REDIS_DB = env.int("REDIS_DB", default=1)
 REDIS_PASSWORD = env("REDIS_PASSWORD")
 
-# CELERY_BROKER_URL = env(
-#     "CELERY_BROKER_URL",
-#     default="redis://redis:6379/0"
-# )
+
 CELERY_TIMEZONE = TIME_ZONE
 CELERY_ENABLE_UTC = False  # чтобы crontab(hour=8, minute=0) считался именно по CELERY_TIMEZONE
 CELERY_BROKER_URL = (
