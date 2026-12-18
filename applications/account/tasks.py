@@ -46,7 +46,7 @@ def dispatch_morning_digests():
     retry_kwargs={"max_retries": 3}
 )
 def send_user_morning_digest(user_id: int):
-    user = User.objects.first(pk=user_id, is_active=True).first()
+    user = User.objects.filter(pk=user_id, is_active=True).first()
     if not user or not user.email:
         return
 
