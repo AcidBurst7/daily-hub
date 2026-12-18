@@ -65,7 +65,7 @@ def send_user_morning_digest(user_id: int):
         return
 
     # Подставь свои модели/поля для незакрытых задач и списков задач:
-    open_tasks = Task.objects.filter(user=user, is_done=False).order_by("due_date", "id")
+    open_tasks = Task.objects.filter(user=user, is_archived=False).order_by("due_date", "id")
     # open_tasks = []
 
     if not open_tasks:
