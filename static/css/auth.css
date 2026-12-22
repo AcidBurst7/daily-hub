@@ -1,0 +1,49 @@
+/* Authentication layout */
+
+.auth-page {
+    min-height: 100vh;
+    background-color: var(--app-bg, #f3f4f7);
+    background-image:
+        radial-gradient(760px 380px at 20% 10%, rgba(79, 70, 229, 0.09), transparent 65%),
+        radial-gradient(720px 360px at 85% 90%, rgba(14, 165, 233, 0.08), transparent 65%);
+    display: flex;
+    align-items: center;
+}
+
+.auth-wrapper {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.auth-brand {
+    display: inline-block;
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    color: #4f46e5;
+}
+
+.auth-brand:hover {
+    color: #4338ca;
+}
+
+.auth-wrapper .card {
+    border: 1px solid #e4e7ec;
+    border-radius: 14px;
+    box-shadow: 0 0.65rem 1.8rem rgba(15, 23, 42, 0.06);
+}
+
+.auth-wrapper .card-body {
+    padding: 2rem;
+}
+
+@media (max-width: 576px) {
+    .auth-wrapper .card-body {
+        padding: 1.25rem;
+    }
+
+    .auth-brand {
+        font-size: 1.6rem;
+    }
+}
