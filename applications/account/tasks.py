@@ -4,13 +4,14 @@ from django.contrib.auth import get_user_model
 from django.core.mail import send_mail
 from django.template.loader import render_to_string
 from django.utils import timezone
+from django.utils.html import strip_tags
 from celery import shared_task
 
 from applications.notifications.models import (
     NotificationType,
     UserNotificationSetting
 )
-from applications.tasks.models import Task
+from applications.tasks.models import Task, Board
 
 User = get_user_model()
 
@@ -75,20 +76,28 @@ def send_user_morning_digest(user_id: int):
         .order_by("deadline", "order")
     )
 
-    if not open_tasks:
+    task_lists = (
+        Board.objects.filter(user_id=user_id)
+        .prefetch_related("columns")
+        .order_by("id")
+    )
+
+    if not open_tasks or not task_lists:
         return
 
     context = {
         "user": user,
         "open_tasks": open_tasks,
+        "task_lists": task_lists,
     }
-    subject = "Утренний дайджест задач"
-    body = render_to_string("notifications/morning_digest.txt", context)
+    subject = f"☀️ Твои задачи на сегодня ({len(open_tasks)}) — Daily Hub"
+    html_body = render_to_string("emails/morning_digest.html", context)
 
     send_mail(
         subject=subject,
-        message=body,
+        message=strip_tags(html_body),
         from_email=settings.DEFAULT_FROM_EMAIL,
         recipient_list=[user.email],
         fail_silently=False,
+        html_message=html_body,
     )
