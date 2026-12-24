@@ -65,7 +65,6 @@ def send_user_morning_digest(user_id: int):
     if not setting or not setting.email_enabled:
         return
 
-    # Подставь свои модели/поля для незакрытых задач и списков задач:
     open_tasks = (
         Task.objects.filter(
             column__board__user_id=user_id,

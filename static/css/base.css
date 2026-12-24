@@ -126,12 +126,79 @@ body {
 
 .board-action-icon,
 .delete-board-btn {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    border: none;
-    background: none;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
     padding: 0;
+    margin: 0;
+    border: none;
+    background: transparent;
+    color: var(--bs-secondary-color, #6c757d);
+    border-radius: 4px;
     cursor: pointer;
+    line-height: 1;
+    text-decoration: none;
+}
+
+.board-action-icon:hover,
+.delete-board-btn:hover {
+    background-color: rgba(15, 23, 42, 0.07);
+    color: var(--bs-primary);
+}
+
+.board-action-icon svg,
+.delete-board-btn svg {
+    display: block;
+    width: 16px;
+    height: 16px;
+    stroke: currentColor;
+}
+
+.nav-tabs .nav-link.board-tab {
+    padding: 0.45rem 0.65rem 0.45rem 0.9rem;
+    cursor: pointer;
+}
+
+.board-tab-link {
+    display: inline-flex;
+    align-items: center;
+    padding-right: 0.15rem;
+}
+
+.board-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.18s ease, visibility 0.18s ease;
+}
+
+.board-tab:hover .board-actions,
+.board-tab:focus-within .board-actions,
+.board-tab.active .board-actions {
+    opacity: 1;
+    visibility: visible;
+}
+
+.board-action-icon,
+.delete-board-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    padding: 2px;
+    border-radius: 4px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.board-action-icon:hover,
+.delete-board-btn:hover {
+    background-color: rgba(15, 23, 42, 0.07);
 }
 
 .board-action-icon:hover svg,
@@ -464,3 +531,4 @@ css
         font-size: 1.6rem;
     }
 }
+
