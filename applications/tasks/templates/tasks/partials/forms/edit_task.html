@@ -133,6 +133,21 @@
                                     type="radio"
                                     class="btn-check"
                                     name="color"
+                                    id="color-gray"
+                                    value="#cbd5e1"
+                                    autocomplete="off"
+                                    {% if form.color.value|lower == '#cbd5e1' or form.color.value|lower == '#ffffff' or not form.color.value %}checked{% endif %}
+                                >
+                                <label
+                                    class="color-swatch border"
+                                    for="color-gray"
+                                    title="Серый"
+                                    style="background-color: #cbd5e1;"
+                                ></label>
+                                <input
+                                    type="radio"
+                                    class="btn-check"
+                                    name="color"
                                     id="color-white"
                                     value="#ffffff"
                                     autocomplete="off"
